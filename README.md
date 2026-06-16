@@ -14,5 +14,13 @@ Cool cylinder.
 
 - **[Up]** Increase segment amount.
 - **[Down]** Decrease segment amount.
-- **[Right]** Increase radius.
-- **[Left]** Decrease radius.
+
+- **[Right]** Increase outer selected radius.
+- **[Left]** Decrease outer selected radius.
+- **[SHIFT] + [Right]** Increase inner selected radius.
+- **[SHIFT] + [Left]** Decrease inner selected radius.
+- **[X]** Select next radius.
+- **[Y]** Select previous radius.
+
+- **[R]** Increase height.
+- **[F]** Decrease height.
