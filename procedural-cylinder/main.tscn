@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ov3a5c3v1tfo"]
+
+[ext_resource type="Script" uid="uid://fsmo58av661t" path="res://cylinder.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://bjcwjvk2o52le" path="res://center.gd" id="1_ig7tw"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_0xm2m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1bvp3"]
+sky_top_color = Color(0.46383798, 0.63531154, 1, 1)
+sky_horizon_color = Color(0.80633277, 0.8716625, 0.99999934, 1)
+sky_curve = 0.25
+ground_bottom_color = Color(0.4627451, 0.63529414, 1, 1)
+ground_horizon_color = Color(0.80784315, 0.87058824, 1, 1)
+ground_curve = 0.25
+
+[sub_resource type="Sky" id="Sky_lquwl"]
+sky_material = SubResource("ProceduralSkyMaterial_1bvp3")
+
+[sub_resource type="Environment" id="Environment_7mycd"]
+background_mode = 2
+sky = SubResource("Sky_lquwl")
+
+[node name="Main" type="Node3D" unique_id=1275694606]
+
+[node name="Cylinder" type="MeshInstance3D" parent="." unique_id=1362050985]
+mesh = SubResource("ArrayMesh_0xm2m")
+script = ExtResource("1_0xm2m")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=595488085]
+environment = SubResource("Environment_7mycd")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2109950915]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 2, 2, 2)
+shadow_enabled = true
+
+[node name="Center" type="Node3D" parent="." unique_id=1735575548]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+script = ExtResource("1_ig7tw")
+
+[node name="Camera" type="Camera3D" parent="Center" unique_id=1488416858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
